@@ -1,0 +1,23 @@
+[Unit]
+Description=Foundry Autopilot Dashboard
+After=network-online.target foundry-droid-autopilot.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/foundry-autopilot-dashboard
+Restart=always
+RestartSec=5
+Environment=LISTEN_ADDRESS=127.0.0.1:8787
+Environment=AUTOPILOT_ROOT=/srv/foundry-autopilot
+Environment=AUTOPILOT_UNIT=foundry-droid-autopilot.service
+Environment=GITHUB_REPOSITORY=TataneSan/foundry
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadOnlyPaths=/srv/foundry-autopilot /root/.config/gh
+UMask=0077
+
+[Install]
+WantedBy=default.target

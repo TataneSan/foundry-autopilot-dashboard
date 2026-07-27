@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <base href="./">
+  <title>Foundry Autopilot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Foundry Autopilot">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span>Foundry</span><span class="brand-muted">Autopilot</span>
+    </a>
+    <div class="top-actions">
+      <div class="connection" id="connection"><span class="status-dot"></span><span>Connexion…</span></div>
+      <span class="updated" id="updated">—</span>
+      <a class="icon-button" href="https://github.com/TataneSan/foundry/pulls" target="_blank" rel="noreferrer" aria-label="Ouvrir GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <nav>
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Vue d’ensemble</a>
+        <a class="nav-item" href="#activity"><span class="nav-icon">↯</span>Activité</a>
+        <a class="nav-item" href="#pull-requests"><span class="nav-icon">⑂</span>Pull requests</a>
+        <a class="nav-item" href="#history"><span class="nav-icon">◷</span>Historique</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="service-mini"><span class="status-dot" id="serviceDot"></span><div><strong>Superviseur</strong><small id="serviceState">Chargement…</small></div></div>
+        <div class="model-label">wp-gpt-5.6-sol · Edelux</div>
+      </div>
+    </aside>
+
+    <main>
+      <section id="overview" class="hero-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">Système autonome</p><h1>Mission control</h1></div>
+          <div class="live-badge"><span class="pulse-ring"></span>Temps réel</div>
+        </div>
+
+        <div class="status-banner" id="statusBanner">
+          <div class="phase-orb"><span></span></div>
+          <div class="status-copy"><span class="eyebrow" id="phaseLabel">INITIALISATION</span><h2 id="currentTitle">Lecture de l’état courant…</h2><p id="currentMeta">—</p></div>
+          <div class="elapsed-block"><span>Temps écoulé</span><strong id="elapsed">—</strong></div>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card accent-indigo"><span class="metric-label">Cycles observés</span><strong id="metricCycles">—</strong><small>historique local</small><canvas id="cycleSpark" height="34"></canvas></article>
+          <article class="metric-card accent-green"><span class="metric-label">PR mergées</span><strong id="metricMerged">—</strong><small id="mergeRatio">—</small></article>
+          <article class="metric-card accent-purple"><span class="metric-label">Features livrées</span><strong id="metricFeatures">—</strong><small>détectées dans les cycles</small></article>
+          <article class="metric-card accent-cyan"><span class="metric-label">Taux de succès</span><strong id="metricSuccess">—</strong><small id="failedCycles">—</small></article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel current-panel">
+          <header class="panel-header"><div><span class="panel-kicker">Cycle courant</span><h3>Travail en cours</h3></div><span class="phase-pill" id="phasePill">—</span></header>
+          <div class="work-summary" id="workSummary"><div class="skeleton wide"></div><div class="skeleton"></div><div class="skeleton short"></div></div>
+          <div class="detail-grid">
+            <div><span>Branche</span><code id="currentBranch">—</code></div>
+            <div><span>Run ID</span><code id="currentRun">—</code></div>
+            <div><span>Tours</span><strong id="currentTurns">—</strong></div>
+            <div><span>Durée modèle</span><strong id="modelDuration">—</strong></div>
+          </div>
+        </article>
+
+        <article class="panel review-panel">
+          <header class="panel-header"><div><span class="panel-kicker">Quality gate</span><h3>Relecture</h3></div><span class="decision-pill neutral" id="decisionPill">EN ATTENTE</span></header>
+          <div class="review-copy" id="reviewCopy"><p>Aucune décision disponible pour le cycle courant.</p></div>
+          <a class="subtle-link" id="currentPRLink" href="https://github.com/TataneSan/foundry/pulls" target="_blank" rel="noreferrer">Voir les pull requests <span>↗</span></a>
+        </article>
+      </section>
+
+      <section id="activity" class="content-grid lower-grid">
+        <article class="panel timeline-panel">
+          <header class="panel-header"><div><span class="panel-kicker">Flux système</span><h3>Activité en direct</h3></div><span class="event-count" id="eventCount">0 événement</span></header>
+          <div class="activity-list" id="activityList"><div class="empty-state">Connexion au journal…</div></div>
+        </article>
+
+        <article class="panel throughput-panel">
+          <header class="panel-header"><div><span class="panel-kicker">Cadence</span><h3>Livraisons</h3></div><span class="range-label">cycles récents</span></header>
+          <div class="chart-wrap"><canvas id="throughputChart"></canvas></div>
+          <div class="legend"><span><i class="legend-dot feature"></i>Feature</span><span><i class="legend-dot merged"></i>Mergé</span><span><i class="legend-dot fix"></i>Autre</span></div>
+        </article>
+      </section>
+
+      <section id="pull-requests" class="panel full-panel">
+        <header class="panel-header"><div><span class="panel-kicker">GitHub</span><h3>Pull requests</h3></div><a class="subtle-link" href="https://github.com/TataneSan/foundry/pulls" target="_blank" rel="noreferrer">Toutes les PR <span>↗</span></a></header>
+        <div class="pr-table" id="prTable"><div class="empty-state">Chargement des pull requests…</div></div>
+      </section>
+
+      <section id="history" class="panel full-panel history-panel">
+        <header class="panel-header"><div><span class="panel-kicker">Mémoire</span><h3>Cycles récents</h3></div><span class="range-label" id="historyCount">—</span></header>
+        <div class="history-list" id="historyList"><div class="empty-state">Chargement de l’historique…</div></div>
+      </section>
+
+      <footer><span>Foundry Autopilot Control</span><span id="footerStatus">Synchronisation…</span></footer>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
